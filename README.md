@@ -8,6 +8,18 @@ Click the cat to open a terminal-style system monitor.
 
 <img src="preview.png" width="360" alt="PawDash showing a CPU graph, memory and disk usage bars, and network speeds">
 
+## Download
+
+**[Download PawDash for Apple silicon (.zip)](https://github.com/itsjh1242/PawDash/releases/latest/download/PawDash-macOS-arm64.zip)** · [Release notes](https://github.com/itsjh1242/PawDash/releases/latest)
+
+Requires macOS 13 or later on an Apple silicon Mac. No build tools needed.
+
+1. Unzip the download and move `PawDash.app` to Applications.
+2. Open PawDash and click the cat in the menu bar.
+
+> [!NOTE]
+> This build is ad hoc signed and has not been notarized by Apple. If macOS cannot verify the developer, review [Apple’s guidance](https://support.apple.com/en-us/102445). Only proceed if you trust the download.
+
 ## What it shows
 
 | Metric | Readout |
@@ -17,7 +29,7 @@ Click the cat to open a terminal-style system monitor.
 | `DISK` | Available space and percentage used |
 | `NET` | Download and upload speeds |
 
-## Build and run
+## Build from source
 
 Install the Xcode Command Line Tools, then run these commands on an Apple silicon Mac.
 
