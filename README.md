@@ -1,12 +1,25 @@
 # PawDash
 
-A macOS menu bar cat that runs faster as CPU usage rises. Click the cat to see the last minute of CPU activity, memory and disk usage, and network transfer rates.
+`macOS 13+` · `Apple silicon` · `Swift` · `MIT`
 
-<img src="preview.png" width="360" alt="PawDash dashboard with CPU history, memory and storage bars, and network speeds">
+A pixel cat lives in your menu bar. The busier your CPU gets, the faster it runs.
+
+Click the cat to open a terminal-style system monitor.
+
+<img src="preview.png" width="360" alt="PawDash showing a CPU graph, memory and disk usage bars, and network speeds">
+
+## What it shows
+
+| Metric | Readout |
+| :--- | :--- |
+| `CPU` | Current load and the last 60 seconds of activity |
+| `MEM` | Memory in use, total memory, and usage percentage |
+| `DISK` | Available space and percentage used |
+| `NET` | Download and upload speeds |
 
 ## Build and run
 
-Use an Apple silicon Mac running macOS 13 or later with a recent Swift compiler and the Xcode Command Line Tools installed.
+Install the Xcode Command Line Tools, then run these commands on an Apple silicon Mac.
 
 ```sh
 git clone https://github.com/itsjh1242/PawDash.git
@@ -15,18 +28,25 @@ cd PawDash
 open PawDash.app
 ```
 
-The script builds and ad hoc signs the app locally. For regular use, quit any running copy, move PawDash.app to your Applications folder, then open it from there.
+The build script compiles and signs the app locally. For launch at login, quit PawDash, move `PawDash.app` to Applications, and reopen it there.
 
 ## Settings
 
-Click the cat and choose **Settings** to show a fixed-width CPU percentage, pause the animation, or launch at login. The app runs in the menu bar without a Dock icon.
+- **Show CPU in menu bar** keeps the percentage at a fixed width so nearby icons stay put.
+- **Animate cat** toggles the animation while monitoring continues.
+- **Launch at login** starts PawDash when you sign in.
 
-## Checks
+## Development
 
-Run these commands after building. The panel and width checks require a graphical macOS session.
+Run the checks after building. The panel and width checks require a graphical macOS session.
 
 ```sh
-./PawDash.app/Contents/MacOS/PawDash --test
-./PawDash.app/Contents/MacOS/PawDash --check-panel
-./PawDash.app/Contents/MacOS/PawDash --check-width
+app=./PawDash.app/Contents/MacOS/PawDash
+"$app" --test
+"$app" --check-panel
+"$app" --check-width
 ```
+
+## License
+
+[MIT](LICENSE) © 2026 Junhyeon Kim
