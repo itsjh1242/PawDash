@@ -210,8 +210,14 @@ if CommandLine.arguments.contains("--enable-login") || CommandLine.arguments.con
 } else if CommandLine.arguments.contains("--test") {
     var cpu = CPU()
     _ = cpu.sample()
-    usleep(300000)
-    guard let value = cpu.sample(), (0...1).contains(value) else { fatalError("CPU") }
+    // Adjacent reads can return the same cumulative CPU counters.
+    var reading: Double?
+    for _ in 0..<10 {
+        usleep(300000)
+        reading = cpu.sample()
+        if reading != nil { break }
+    }
+    guard let value = reading, (0...1).contains(value) else { fatalError("CPU") }
     print("CPU",value)
     for i in 0..<Cat.frames {
         guard let data = Cat.image(i).tiffRepresentation, let rep = NSBitmapImageRep(data:data) else { fatalError("frame") }
